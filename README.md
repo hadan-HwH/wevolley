@@ -1,144 +1,167 @@
 <p align="center">
-  <img src="assets/hero.png" alt="WeVolley: 오늘 배구, 어디서 할까?" width="100%">
+  <img src="assets/hero.png" width="100%" alt="위볼리. 폰으로 찍은 배구 경기, AI가 정리합니다. 한 시간 경기를 플레이별로 나누고 내 장면으로 하이라이트를 만듭니다">
 </p>
 
-<p align="center">
-  <img src="assets/icon.png" width="72" alt="WeVolley 아이콘">
-</p>
-
-<h1 align="center">WeVolley 위볼리</h1>
+<h1 align="center">위볼리 WeVolley</h1>
 
 <p align="center">
-  배구 클럽 찾기부터 게스트 참여, 클럽 운영까지.<br>
-  기획 · 디자인 · 개발 · 배포 · 운영을 한 사람이 하는 멀티플랫폼 앱
+  스마트폰으로 찍은 배구 경기를 AI로 분석하는 앱입니다.<br>
+  기획, 디자인, 개발, AI 모델 학습, 인프라 운영까지 혼자 합니다.
 </p>
 
 <p align="center">
   <a href="https://play.google.com/store/apps/details?id=com.wevolley.app"><img src="https://img.shields.io/badge/Google_Play-17181A?style=for-the-badge&logo=googleplay&logoColor=C8F135" alt="Google Play"></a>
   <a href="https://apps.apple.com/kr/app/%EC%9C%84%EB%B3%BC%EB%A6%AC-wevolley/id6805284166"><img src="https://img.shields.io/badge/App_Store-17181A?style=for-the-badge&logo=appstore&logoColor=C8F135" alt="App Store"></a>
-  <a href="https://wevolley.sub-co.com"><img src="https://img.shields.io/badge/Web-17181A?style=for-the-badge&logo=googlechrome&logoColor=C8F135" alt="Web"></a>
+  <a href="https://wevolley.weaveplay.app"><img src="https://img.shields.io/badge/Web-17181A?style=for-the-badge&logo=googlechrome&logoColor=C8F135" alt="웹"></a>
+  <a href="https://blog.sub-co.com"><img src="https://img.shields.io/badge/Tech_Blog-17181A?style=for-the-badge&logo=rss&logoColor=C8F135" alt="기술 블로그"></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Expo-SDK_55-C8F135?style=flat-square&logo=expo&logoColor=white&labelColor=17181A" alt="Expo SDK 55">
-  <img src="https://img.shields.io/badge/React_Native-0.83-C8F135?style=flat-square&logo=react&logoColor=white&labelColor=17181A" alt="React Native 0.83">
-  <img src="https://img.shields.io/badge/TypeScript-5.9-C8F135?style=flat-square&logo=typescript&logoColor=white&labelColor=17181A" alt="TypeScript 5.9">
-  <img src="https://img.shields.io/badge/Supabase-self--hosted-C8F135?style=flat-square&logo=supabase&logoColor=white&labelColor=17181A" alt="Supabase self-hosted">
-  <img src="https://img.shields.io/badge/TanStack_Query-5-C8F135?style=flat-square&logo=reactquery&logoColor=white&labelColor=17181A" alt="TanStack Query 5">
-  <img src="https://img.shields.io/badge/AWS-Seoul-C8F135?style=flat-square&labelColor=17181A" alt="AWS Seoul">
+  <a href="#배경">배경</a> |
+  <a href="#화면">화면</a> |
+  <a href="#기술적-과제와-해결">기술적 과제와 해결</a> |
+  <a href="#아키텍처">아키텍처</a> |
+  <a href="#품질-관리">품질 관리</a> |
+  <a href="#기술-스택">기술 스택</a> |
+  <a href="#관련-글과-저장소">관련 글</a>
 </p>
 
-> 소개용 저장소다. 앱 코드는 비공개 저장소에 있고, 일부 코드는 [code/](code/)에 발췌했다.
+> 소개용 저장소입니다. 앱 코드는 비공개이고 일부를 [code/](code/)에 발췌했습니다. 화면과 설명은 위볼리 2.0 기준입니다.
 
 <p align="center">
-  <img src="assets/numbers.png" width="100%" alt="가입자 550, 클럽 · 학원 정보 309, 화면 130+, 테이블 120+">
+  <img src="assets/numbers.png" width="100%" alt="회원 550명, 온디바이스 AI 정확도 98.1%(서버 분석과 비교), AWS 이전 22분, 조회 응답 33ms(옮기기 전 105ms)">
 </p>
+
+## 개요
+
+| 항목 | 내용 |
+|---|---|
+| 서비스 | Android, iOS, 웹. 회원 550명, 클럽과 학원 정보 309곳 |
+| 역할 | 기획, 디자인, 앱과 서버 개발, AI 모델 학습, 인프라 운영(1인) |
+| 핵심 기능 | 경기 영상 분석, 하이라이트 제작, 훈련 기록, 클럽 운영 |
+| 주요 기술 | React Native(Expo), TypeScript, PostgreSQL(Supabase), AWS, PyTorch, Core ML, LiteRT |
 
 ## 배경
 
-배구 클럽에서 운동하며 "오늘 어디서 누구와 운동할 수 있을까"라는 질문에서 출발했다. 클럽을 찾는 사람에게는 모집 정보가 흩어져 있고, 운영진은 일정 · 출석 · 회비 · 게스트 신청을 따로 챙긴다. 찾는 쪽과 운영하는 쪽을 한 앱으로 이어, 클럽 찾기부터 게스트 참여 · 클럽 운영까지 한 흐름으로 만들었다.
+배구 클럽에서는 경기를 스마트폰으로 찍어 둡니다. 그런데 한 시간짜리 영상에서 내가 나온 장면을 찾으려면 처음부터 다시 돌려 봐야 합니다. 클럽 모집 정보는 흩어져 있고 운영진은 일정과 출석, 회비를 따로 챙깁니다.
+
+위볼리는 경기 영상을 플레이 구간(서브부터 득점까지)으로 나눠 필요한 장면만 보게 하고 그 기록을 훈련과 클럽 활동으로 잇습니다.
 
 ## 화면
 
+| 플레이 구간 | 내 플레이 | 하이라이트 | 클럽 |
+|:---:|:---:|:---:|:---:|
+| <img src="assets/screens/plays.png" width="200" alt="경기 영상 아래에 플레이 구간 목록이 시간순으로 나오는 화면"> | <img src="assets/screens/my-plays.png" width="200" alt="내가 나온 플레이와 리시브, 공격, 블로킹 횟수를 모은 화면"> | <img src="assets/screens/highlight.png" width="200" alt="고른 장면에 슬로모션, 공 궤적, 색, 효과를 고르는 화면"> | <img src="assets/screens/club.png" width="200" alt="클럽 정보, 회원, 회비, 신청, 일정을 관리하는 화면"> |
+| 영상을 플레이 구간별로 나눔 | 내가 나온 장면과 기록 | 공 궤적과 효과를 넣어 저장 | 일정, 회원, 회비 관리 |
+
+### 주요 기능
+
+- **영상 분석**: 경기 영상을 플레이 구간으로 나누고 공의 궤적을 찾습니다. 기본 분석은 폰에서, 공을 친 선수와 기술까지 구분하는 정밀 분석은 GPU 서버에서 합니다.
+- **하이라이트**: 고른 장면에 공 궤적, 슬로모션, 자막을 넣어 영상으로 저장합니다.
+- **훈련과 기록**: 단계별 훈련 프로그램을 따라 하고 운동과 경기를 날짜별 일지로 남깁니다.
+- **클럽**: 지도에서 클럽과 게스트 모집 일정을 찾습니다. 운영진은 일정과 참석, 회원, 회비, 공지를 관리합니다.
+- **공유**: 클럽, 일정, 영상 링크를 로그인 없이 엽니다.
+- **다국어**: 한국어, 영어, 일본어, 중국어(간체)를 지원합니다.
+
+## 기술적 과제와 해결
+
+### 1. 서버 없이 폰에서 영상 분석, 서버 대비 정확도 98.1%
+
 <p align="center">
-  <img src="assets/screens/01-home.png" width="24%" alt="홈">
-  <img src="assets/screens/02-clubs-map.png" width="24%" alt="클럽 지도">
-  <img src="assets/screens/03-guest.png" width="24%" alt="게스트 신청">
-  <img src="assets/screens/04-manage.png" width="24%" alt="클럽 운영">
+  <img src="assets/on-device-ai.png" width="100%" alt="서버 GPU에서 쓰던 모델을 폰에 맞게 변환했습니다. 정확도는 서버 분석과 비교해 98.1%, 한 시간 영상 분석은 갤럭시 S23에서 약 10분, 기본 분석의 서버 GPU 비용은 0원">
 </p>
 
-## 주요 기능
+- **어려움**: 분석을 받으려면 수 GB짜리 경기 원본을 서버에 먼저 올려야 했습니다. 이용이 늘수록 GPU와 저장 공간 비용도 함께 늘어나는 구조였습니다.
+- **해결**: 학습한 모델을 Core ML(iOS)과 LiteRT(Android)로 변환해 앱에 넣었습니다. 폰에서 측정해 보니 속도를 막은 것은 모델이 아니라 영상을 풀고 줄이는 과정이었습니다. 이 과정을 폰에 맞게 다시 만들었습니다.
+- **결과**: 정확도는 서버 분석과 비교해 98.1%입니다. 갤럭시 S23에서 한 시간 영상을 약 10분에 분석하고 서버 GPU 비용은 들지 않습니다.
+- **글**: [영상 AI를 폰으로 옮기며](https://blog.sub-co.com/posts/wevolley-on-device-ai/)
 
-- **찾기**: 지도 · 지역 · 이름으로 클럽과 게스트를 모집 중인 일정 찾기
-- **게스트**: 가입 전에 게스트로 신청하고 운영진이 승인
-- **클럽 운영**: 일정과 참석 투표, 회원, 회비 장부, 공지, 회칙
-- **소통**: 클럽 채팅, 커뮤니티, 알림
-- **기록**: 날짜마다 남기는 운동 일지
-- **영상(베타)**: 경기 영상을 올리면 플레이 구간(서브부터 득점까지)과 내 장면을 찾아 준다([비전 엔진](https://github.com/hadan-HwH/volleyball-vision))
-- **공유**: 클럽 · 일정 링크를 로그인 없이 열고, 카톡 · 슬랙에 미리보기
-- **다국어**: 한국어 · 영어 · 일본어 · 중국어(간체)
-- **운영 도구**: 신고 처리, 사용자 관리
+### 2. 배구 전용 AI 모델 학습, 플레이 구간 84%, 공을 친 순간 85% 탐지
 
-## 제품 운영
+- **어려움**: 공을 친 순간은 60fps 영상에서도 한두 프레임에만 남습니다. 범용 AI로도 찾을 수 있었지만 비용을 8분의 1로 줄인 방식으로도 한 시간 경기에 약 10만 원이 들었습니다.
+- **해결**: 경기 영상으로 학습 데이터를 만들고 전용 모델을 학습했습니다. 정확도는 사람이 검수한 경기와 비교해 측정합니다.
+- **결과**: 네 경기에서 플레이 구간의 84%, 공을 친 순간의 85%를 찾았습니다. 공을 친 선수를 맞힌 비율은 66%에서 82%로 올랐습니다.
+- **저장소와 글**: [volleyball-vision](https://github.com/hadan-HwH/volleyball-vision), [AI 모델링을 직접 하기로 결심한 이유](https://blog.sub-co.com/posts/wevolley-ai-modeling/)
 
-- 직접 클럽을 만들어 운영하며 쓰는 사람 입장에서 기능을 검증한다.
-- 기능을 정할 때마다 번호를 붙여 결정 기록에 남긴다(220건+). 큰 작업은 범위 · 검증 · 위험을 먼저 적은 계획 문서로 시작한다.
+### 3. 22분 만에 AWS로 이전, 조회 응답 3배 개선
+
+<p align="center">
+  <img src="assets/aws-migration.png" width="100%" alt="쓰기 중단 0분, 새 서버에 복원 7분, 웹 전환 12분, 앱 전환 22분. 같은 조회의 응답은 105ms에서 33ms로 줄었습니다">
+</p>
+
+- **어려움**: 관리형 서비스는 영상 전송량과 회원 수에 따라 요금이 늘어납니다. 영상 기능을 열면 가장 빨리 커질 비용이었습니다.
+- **해결**: 클라우드 여섯 곳을 같은 구성으로 비교해 정했습니다. 오픈소스 Supabase를 직접 운영하고 PostgreSQL, S3 호환 저장소, Docker 같은 표준만 써서 벤더 종속을 피했습니다. 복원 과정은 스크립트로 만들어 미리 연습했고, 회원이 다시 로그인하지 않도록 로그인 서명 키를 유지했습니다.
+- **결과**: 쓰기를 멈춘 지 22분 만에 웹과 앱을 새 서버로 전환했습니다. 같은 조회의 응답은 105ms에서 33ms로 빨라졌습니다.
+- **글**: [인프라 이주기](https://blog.sub-co.com/posts/wevolley-infra-migration/), [백엔드를 옮긴 22분](https://blog.sub-co.com/posts/wevolley-infra-migration-2/)
+
+### 4. 앱 코드 35% 감소, 일지 여는 시간 1.57초에서 0.07초로 단축
+
+- **어려움**: 기능이 늘면서 화면이 복잡해졌고 일지 하나를 여는 데 1.57초가 걸렸습니다.
+- **해결**: 핵심 기능을 세 가지로 좁히고 나머지를 걷어 냈습니다. 서버 응답을 기다리지 않고 화면에 먼저 반영하는 낙관적 업데이트를 적용했습니다.
+- **결과**: 앱 코드가 35% 줄었고 일지를 여는 시간은 0.07초가 됐습니다(모바일 네트워크 지연을 가정한 측정).
+- **글**: [위볼리 디자인 회고](https://blog.sub-co.com/posts/wevolley-design-retro/)
+
+### 5. 코드 하나로 Android, iOS, 웹 운영
+
+- **어려움**: 같은 코드가 플랫폼마다 다르게 동작했습니다. 웹에서는 보이는 스타일이 폰에서 사라지고, 폰에서 뜨는 알림창이 웹에서는 뜨지 않았습니다.
+- **해결**: 겪은 문제를 lint 규칙과 테스트로 만들어 같은 코드가 다시 들어오지 못하게 했습니다([`.eslintrc.js`](code/.eslintrc.js)). 지도처럼 플랫폼마다 달라야 하는 부분만 파일을 나눴습니다.
+- **결과**: 화면 130여 개를 세 플랫폼이 함께 쓰고 4개 언어로 제공합니다.
+
+### 6. 데이터베이스 변경 실수를 테스트로 차단
+
+- **어려움**: 앱이 데이터베이스에 직접 접근하는 구조라, 권한 규칙 하나가 빠지면 다른 회원의 정보가 보일 수 있습니다. 운영에 반영한 변경 파일을 나중에 고치면 서버마다 상태가 달라집니다.
+- **해결**: 사람이 기억하는 대신 테스트가 막도록 했습니다.
+
+| 막는 실수 | 코드 |
+|---|---|
+| 권한 규칙(RLS)이 꺼진 테이블 | [`db-state.test.ts`](code/tests/integration/db-state.test.ts) |
+| 운영에 반영한 마이그레이션을 고치거나 사이에 끼워 넣기 | [`applied-migrations-lock.test.ts`](code/tests/applied-migrations-lock.test.ts), [`migrations-lock.mjs`](code/scripts/migrations-lock.mjs) |
+| 함수를 다시 정의하면서 기존 검사나 권한 설정을 빠뜨리기 | [`fn-redefinition-guard.test.ts`](code/tests/fn-redefinition-guard.test.ts), [`sql-functions.ts`](code/tests/helpers/sql-functions.ts) |
+
+- **결과**: 테이블 120여 개 전부에 권한 규칙을 적용했고, 빠뜨린 변경은 병합 전에 드러납니다.
 
 ## 아키텍처
 
 <p align="center">
-  <img src="assets/architecture.png" width="100%" alt="아키텍처: 모바일 앱과 웹 SPA가 supabase-js로 오픈소스 Supabase(Postgres · Realtime · Edge Functions)를 쓰고, 공유 링크는 CDN 엣지에서 share-page로 넘기며, 알림은 트리거 → send-push → Expo Push, 영상은 GPU 처리 일꾼이 video-worker로 일감을 받는 구조">
+  <img src="assets/architecture.png" width="100%" alt="Android, iOS, 웹 앱이 AWS 서울에서 직접 운영하는 오픈소스 Supabase(Postgres, 인증, 실시간, Edge Functions)와 S3, CloudFront를 씁니다. 기본 분석은 폰에서, 정밀 분석은 GPU 서버에서 하고, 검사와 배포, 백업은 GitHub Actions와 EAS가 맡습니다">
 </p>
 
-## 엔지니어링
+- 앱은 데이터베이스와 실시간 기능을 직접 쓰고, 권한은 데이터베이스가 행 단위로 검사합니다.
+- 큰 영상은 조각으로 나눠 저장소에 바로 올립니다. 연결이 끊기면 올라간 조각을 확인하고 나머지만 이어서 올립니다.
+- GPU 서버는 작업이 있을 때만 켜집니다. 서버에 상태를 남기지 않아 다른 GPU 서버로 바꿀 수 있습니다.
+- 공유 링크는 로그인 없이 웹 화면으로 열리고 거기서 앱이나 스토어로 이동합니다. 메신저 미리보기는 Edge Functions가 만듭니다.
 
-### 한 코드로 Android · iOS · 웹
+## 품질 관리
 
-- Expo Router 화면 130여 개를 세 플랫폼이 함께 쓴다. 웹은 react-native-web으로 그린다.
-- 지도 같은 네이티브 전용 모듈은 `*.native.tsx` / `*.web.tsx` 파일로 나눈다.
-- 웹에서만 확인하면 놓치는 함정을 규칙으로 만들었다. NativeWind 네이티브 런타임이 함수형 `style`을 빈 객체로 바꿔 버린 실제 사고 뒤에는 ESLint 규칙과 테스트로 막는다. `Alert.alert`는 웹에서 아무것도 띄우지 않아 금지하고 확인 모달과 토스트로 바꿨다. → [`.eslintrc.js`](code/.eslintrc.js)
-- 화면 문구 2,200여 개를 Lingui로 관리해 4개 언어로 낸다.
+| 시점 | 확인하는 것 |
+|---|---|
+| 커밋 전 | 바뀐 파일의 lint, 전체 타입 검사 |
+| 병합 전 | lint, 타입, 테스트 등 자동 검사 7종, 데이터베이스 통합 테스트, 웹 E2E(Playwright) |
+| 앱 업데이트 전 | 테스트 실패, 네이티브 변경, 반영되지 않은 마이그레이션, 로컬 주소가 있으면 중단([`ota.mjs`](code/scripts/ota.mjs)) |
+| 운영 중 | 오류 수집(Sentry), 데이터베이스 매일 백업, 클라우드 밖 암호화 사본 |
 
-### 로그인 없이 열리는 공유 링크
-
-- 미리보기용 OG 엔트리(`/s/{type}/{id}`)와 원본 URL(`/club/{id}` 등)을 나눴다.
-- OG 엔트리는 CDN 엣지에서 Edge Function(`share-page`)으로 바로 넘긴다. 중간 프록시 서버가 없다.
-- 크롤러가 아니면 원본 URL로 보내고, 원본은 SPA가 로그인 없이 게스트 화면으로 그린다. Android는 `intent://`로 앱이나 스토어를, iOS는 유니버설 링크로 앱을 연다.
-- 공유 링크 4종의 연결을 배포 직후와 매주 자동으로 점검한다(GitHub Actions, 읽기 전용).
-- 클럽 · 지역 페이지는 빌드할 때 정적 HTML로 미리 만들어 검색에 노출한다. 요청마다 도는 함수가 없어 빠르다.
-
-### 데이터 계층 규칙을 코드로 강제
-
-- 화면은 조합만 하고, 조회와 변경은 도메인 훅이 맡는다. 쿼리 키는 팩토리 한 곳에서만 만든다.
-- 모든 쿼리는 실패했을 때를 분류한다. 화면의 주 행동을 막으면 critical(다시 시도 화면), 보조 정보면 degrade-ok(이유 주석 필수). 스크립트가 빠진 곳을 찾는다. → [`check-query-error-handling.sh`](code/scripts/check-query-error-handling.sh)
-- 변경은 낙관적으로 먼저 반영하고 실패하면 되돌린다. 쿼리 캐시는 AsyncStorage에 저장해 다시 열면 마지막 화면부터 보인다.
-
-### DB 권한 · 마이그레이션 검증
-
-- 테이블 120여 개 모두 RLS를 켰고, 빠진 테이블이 있으면 통합 테스트가 실패한다. 정지된 사용자는 쓰기가 막힌다. 권한이 엮인 작업은 `SECURITY DEFINER` RPC로 한다. → [`db-state.test.ts`](code/tests/integration/db-state.test.ts)
-- 마이그레이션 590여 개. prod에 올라간 파일은 sha256으로 잠가서, 고치거나 사이에 새 파일을 끼우면 테스트가 실패한다. → [`applied-migrations-lock.test.ts`](code/tests/applied-migrations-lock.test.ts), [`migrations-lock.mjs`](code/scripts/migrations-lock.mjs)
-- 함수를 다시 정의하는 마이그레이션은 직전 정의의 본문 줄과 `SECURITY DEFINER` · `SET`이 다 남았는지 테스트가 검사한다. 일부러 뺀 줄은 이유를 남겨야 통과한다. → [`fn-redefinition-guard.test.ts`](code/tests/fn-redefinition-guard.test.ts), [`sql-functions.ts`](code/tests/helpers/sql-functions.ts)
-
-### 알림
-
-- `notifications` INSERT → 트리거 → Edge Function `send-push` → Expo Push.
-- 저장할 필요가 없는 알림은 DB를 거치지 않고 `pg_net`으로 바로 보낸다. 정기 작업은 `pg_cron`.
-
-### 영상 기능
-
-- 큰 경기 영상은 폰에서 저장소로 조각을 나눠 바로 올린다. 끊기면 올라간 조각을 확인하고 나머지만 다시 올린다.
-- 재생본 만들기 · 분석 · 게임 구간 자르기는 GPU 서버의 처리 일꾼이 맡는다. 일꾼은 한 창구에서 일감을 받아 가고, 일꾼 기계에는 열쇠 하나만 둔다.
-- 영상은 CDN 서명 주소로만 열리고, 회원이 고른 게임 구간만 남겨 보관한다.
-- 플레이 구간 묶음 내려받기는 서버리스 함수가 구간마다 같은 규격으로 조각을 만들고, 다시 압축하지 않고 이어 붙인다.
-
-### 인프라 이전
-
-- 관리형 Supabase에서 AWS 서울의 오픈소스 Supabase로 백엔드를 옮겼다. 전환에 걸린 시간은 22분.
-- Postgres · S3 API · Docker 같은 표준만 써서 특정 클라우드에 묶이지 않는다. API 주소가 자체 도메인이라 다음 이전은 앱 업데이트 없이 끝난다.
-- DB는 매일 자동으로 백업하고, 암호화한 사본을 클라우드 밖에도 둔다.
-
-### 릴리스
-
-- 네이티브는 EAS 3채널(development · preview · production).
-- JS만 바뀐 배포는 OTA 스크립트 하나로 한다. lint · 타입 · 테스트가 빨갛거나, 네이티브 변경, prod에 아직 안 올라간 마이그레이션, 로컬 URL이 번들에 섞이는 경우를 감지하면 멈춘다. → [`ota.mjs`](code/scripts/ota.mjs)
-- 웹은 main에 푸시하면 GitHub Actions가 S3 + CloudFront에 자동으로 배포한다.
-
-### 품질 게이트
-
-- 커밋 전: 바뀐 파일 ESLint + 전체 타입 검사. 타입 에러가 있으면 커밋이 안 된다.
-- CI: lint → typecheck → Jest(테스트 파일 400여 개). PR에는 Playwright 웹 E2E와 DB 통합 테스트가 더 돈다.
-- lint 경고 총량을 10으로 묶었다. 새 경고를 들이려면 기존 경고를 먼저 갚고 한도를 내린다(되돌아가지 않는 래칫).
+- 테스트 파일은 400여 개입니다. 버그를 고칠 때는 같은 버그를 잡는 테스트를 함께 추가합니다.
+- 조회가 실패했을 때의 화면을 빠뜨린 곳은 스크립트가 찾아 알립니다([`check-query-error-handling.sh`](code/scripts/check-query-error-handling.sh)).
+- lint 경고는 10개까지만 허용하고, 줄어들면 한도도 함께 낮춥니다.
 
 ## 기술 스택
 
-- **앱**: Expo SDK 55 · Expo Router(typed routes) · React Native 0.83 · React 19 · TypeScript 5.9 · NativeWind 4 · Reanimated 4 · FlashList 2 · Lingui 5
-- **데이터**: TanStack Query 5(AsyncStorage 캐시 영속화) · supabase-js
-- **백엔드**: 오픈소스 Supabase 직접 운영: Postgres · RLS · RPC · Realtime · Storage(S3) · Edge Functions(Deno) · pg_cron · pg_net
-- **인프라**: AWS 서울(EC2 · S3 · CloudFront) · Docker Compose · EAS Build · EAS Update(OTA)
-- **품질**: ESLint · Prettier · Jest · Playwright · Husky + lint-staged · GitHub Actions · Sentry
+| 영역 | 기술 |
+|---|---|
+| 앱 | React Native 0.88, Expo SDK 58, Expo Router, React 19, TypeScript 5.9, NativeWind, Reanimated, FlashList |
+| 온디바이스 AI | Core ML(iOS), LiteRT(Android), Swift와 Kotlin 네이티브 모듈 |
+| 데이터 | TanStack Query 5, supabase-js |
+| 백엔드 | 오픈소스 Supabase 직접 운영: PostgreSQL, RLS, Realtime, Edge Functions(Deno), pg_cron |
+| 인프라 | AWS 서울(EC2, S3, CloudFront), Docker Compose, GitHub Actions, EAS Build, EAS Update |
+| 지도, 번역 | MapLibre, OpenStreetMap, Lingui |
+| 품질 | Jest, Playwright, ESLint, Sentry |
 
-## 관련 프로젝트
+## 관련 글과 저장소
 
-- [Volleyball Vision](https://github.com/hadan-HwH/volleyball-vision): 배구 경기 영상에서 플레이 구간과 선수가 공을 친 순간을 찾는 비전 사이드 프로젝트
-
-<sub>숫자 카드와 아키텍처 그림은 `tools/`의 스크립트로 다시 그린다.</sub>
+| 주제 | 링크 |
+|---|---|
+| 영상 AI | [volleyball-vision](https://github.com/hadan-HwH/volleyball-vision), [AI 모델링을 직접 하기로 결심한 이유](https://blog.sub-co.com/posts/wevolley-ai-modeling/), [영상 AI를 폰으로 옮기며](https://blog.sub-co.com/posts/wevolley-on-device-ai/) |
+| 인프라 | [인프라 이주기](https://blog.sub-co.com/posts/wevolley-infra-migration/), [백엔드를 옮긴 22분](https://blog.sub-co.com/posts/wevolley-infra-migration-2/), [운영 파이프라인, 전과 후](https://blog.sub-co.com/posts/wevolley-infra-migration-3/) |
+| 기획과 디자인 | [위볼리 디자인 회고](https://blog.sub-co.com/posts/wevolley-design-retro/), [2.0 UI/UX 개편](https://blog.sub-co.com/posts/wevolley-v2-uiux/) |
+| 지도 | [위볼리 지도를 오픈소스로](https://blog.sub-co.com/posts/wevolley-open-map/) |
+| QA | [구현과 QA를 한 번에](https://blog.sub-co.com/posts/wevolley-qa-process/) |
