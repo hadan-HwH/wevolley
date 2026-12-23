@@ -28,7 +28,7 @@
   <img src="https://img.shields.io/badge/AWS-Seoul-C8F135?style=flat-square&labelColor=17181A" alt="AWS Seoul">
 </p>
 
-> 소개용 저장소다. 앱 코드는 비공개 저장소에 있다.
+> 소개용 저장소다. 앱 코드는 비공개 저장소에 있고, 일부 코드는 [code/](code/)에 발췌했다.
 
 <p align="center">
   <img src="assets/numbers.png" width="100%" alt="가입자 550, 클럽 · 학원 정보 309, 화면 130+, 테이블 120+">
@@ -76,7 +76,7 @@
 
 - Expo Router 화면 130여 개를 세 플랫폼이 함께 쓴다. 웹은 react-native-web으로 그린다.
 - 지도 같은 네이티브 전용 모듈은 `*.native.tsx` / `*.web.tsx` 파일로 나눈다.
-- 웹에서만 확인하면 놓치는 함정을 규칙으로 만들었다. NativeWind 네이티브 런타임이 함수형 `style`을 빈 객체로 바꿔 버린 실제 사고 뒤에는 ESLint 규칙과 테스트로 막는다. `Alert.alert`는 웹에서 아무것도 띄우지 않아 금지하고 확인 모달과 토스트로 바꿨다.
+- 웹에서만 확인하면 놓치는 함정을 규칙으로 만들었다. NativeWind 네이티브 런타임이 함수형 `style`을 빈 객체로 바꿔 버린 실제 사고 뒤에는 ESLint 규칙과 테스트로 막는다. `Alert.alert`는 웹에서 아무것도 띄우지 않아 금지하고 확인 모달과 토스트로 바꿨다. → [`.eslintrc.js`](code/.eslintrc.js)
 - 화면 문구 2,200여 개를 Lingui로 관리해 4개 언어로 낸다.
 
 ### 로그인 없이 열리는 공유 링크
@@ -90,14 +90,14 @@
 ### 데이터 계층 규칙을 코드로 강제
 
 - 화면은 조합만 하고, 조회와 변경은 도메인 훅이 맡는다. 쿼리 키는 팩토리 한 곳에서만 만든다.
-- 모든 쿼리는 실패했을 때를 분류한다. 화면의 주 행동을 막으면 critical(다시 시도 화면), 보조 정보면 degrade-ok(이유 주석 필수). 스크립트가 빠진 곳을 찾는다.
+- 모든 쿼리는 실패했을 때를 분류한다. 화면의 주 행동을 막으면 critical(다시 시도 화면), 보조 정보면 degrade-ok(이유 주석 필수). 스크립트가 빠진 곳을 찾는다. → [`check-query-error-handling.sh`](code/scripts/check-query-error-handling.sh)
 - 변경은 낙관적으로 먼저 반영하고 실패하면 되돌린다. 쿼리 캐시는 AsyncStorage에 저장해 다시 열면 마지막 화면부터 보인다.
 
 ### DB 권한 · 마이그레이션 검증
 
-- 테이블 120여 개 모두 RLS를 켰고, 빠진 테이블이 있으면 통합 테스트가 실패한다. 정지된 사용자는 쓰기가 막힌다. 권한이 엮인 작업은 `SECURITY DEFINER` RPC로 한다.
-- 마이그레이션 590여 개. prod에 올라간 파일은 sha256으로 잠가서, 고치거나 사이에 새 파일을 끼우면 테스트가 실패한다.
-- 함수를 다시 정의하는 마이그레이션은 직전 정의의 본문 줄과 `SECURITY DEFINER` · `SET`이 다 남았는지 테스트가 검사한다. 일부러 뺀 줄은 이유를 남겨야 통과한다.
+- 테이블 120여 개 모두 RLS를 켰고, 빠진 테이블이 있으면 통합 테스트가 실패한다. 정지된 사용자는 쓰기가 막힌다. 권한이 엮인 작업은 `SECURITY DEFINER` RPC로 한다. → [`db-state.test.ts`](code/tests/integration/db-state.test.ts)
+- 마이그레이션 590여 개. prod에 올라간 파일은 sha256으로 잠가서, 고치거나 사이에 새 파일을 끼우면 테스트가 실패한다. → [`applied-migrations-lock.test.ts`](code/tests/applied-migrations-lock.test.ts), [`migrations-lock.mjs`](code/scripts/migrations-lock.mjs)
+- 함수를 다시 정의하는 마이그레이션은 직전 정의의 본문 줄과 `SECURITY DEFINER` · `SET`이 다 남았는지 테스트가 검사한다. 일부러 뺀 줄은 이유를 남겨야 통과한다. → [`fn-redefinition-guard.test.ts`](code/tests/fn-redefinition-guard.test.ts), [`sql-functions.ts`](code/tests/helpers/sql-functions.ts)
 
 ### 알림
 
@@ -120,14 +120,14 @@
 ### 릴리스
 
 - 네이티브는 EAS 3채널(development · preview · production).
-- JS만 바뀐 배포는 OTA 스크립트 하나로 한다. lint · 타입 · 테스트가 빨갛거나, 네이티브 변경, prod에 아직 안 올라간 마이그레이션, 로컬 URL이 번들에 섞이는 경우를 감지하면 멈춘다.
+- JS만 바뀐 배포는 OTA 스크립트 하나로 한다. lint · 타입 · 테스트가 빨갛거나, 네이티브 변경, prod에 아직 안 올라간 마이그레이션, 로컬 URL이 번들에 섞이는 경우를 감지하면 멈춘다. → [`ota.mjs`](code/scripts/ota.mjs)
 - 웹은 main에 푸시하면 GitHub Actions가 S3 + CloudFront에 자동으로 배포한다.
 
 ### 품질 게이트
 
 - 커밋 전: 바뀐 파일 ESLint + 전체 타입 검사. 타입 에러가 있으면 커밋이 안 된다.
 - CI: lint → typecheck → Jest(테스트 파일 400여 개). PR에는 Playwright 웹 E2E와 DB 통합 테스트가 더 돈다.
-- lint 경고 총량을 19로 동결했다. 새 경고를 들이려면 기존 경고를 먼저 갚고 한도를 내린다(되돌아가지 않는 래칫).
+- lint 경고 총량을 10으로 묶었다. 새 경고를 들이려면 기존 경고를 먼저 갚고 한도를 내린다(되돌아가지 않는 래칫).
 
 ## 기술 스택
 
