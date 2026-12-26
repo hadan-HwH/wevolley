@@ -87,7 +87,7 @@
 
 ## 관련 저장소와 글
 
-- [volleyball-vision](https://github.com/hadan-HwH/volleyball-vision): 경기 영상 분석 항목과 평가 결과
+- [volleyball-visionAI](https://github.com/hadan-HwH/volleyball-visionAI): 경기 영상 분석 항목과 평가 결과
 - [영상 AI를 폰으로 옮기며](https://blog.sub-co.com/posts/wevolley-on-device-ai/): 온디바이스 분석 구현 과정
 - [위볼리 지도를 오픈소스로](https://blog.sub-co.com/posts/wevolley-open-map/): 지도 구축 과정
 - 인프라 이주기 [1편](https://blog.sub-co.com/posts/wevolley-infra-migration/), [2편](https://blog.sub-co.com/posts/wevolley-infra-migration-2/): AWS 서울로 이전한 배경과 실행 과정
